@@ -1,11 +1,10 @@
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
-    { 
+    {
         _id: mongoose.Schema.Types.ObjectId,
-
         channelName: {
-            type: String,  
+            type: String,
             required: true,
         },
         email: {
@@ -13,10 +12,9 @@ const userSchema = new mongoose.Schema(
             required: true,
             unique: true,
         },
-        phone : {
+        phone: {
             type: String,
             required: true,
-            unique: true,
         },
         password: {
             type: String,
@@ -24,25 +22,26 @@ const userSchema = new mongoose.Schema(
         },
         logoUrl: {
             type: String,
-            required: false,
+            required: true,
         },
         logoId: {
             type: String,
-            required: false,
+            required: true,
         },
-        subscribersCount: {
+        subscribers: {
             type: Number,
             default: 0,
         },
-        subscribedChannels: [{
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "User",
-        }],
-    }, 
-    
-    { 
-        timestamps: true
-    }
+        subscribedChannels: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "User",
+            },
+        ],
+    },
+    { timestamps: true }
 );
 
-export const userModel = mongoose.model("User", userSchema);
+const userModel = mongoose.model("User", userSchema)
+
+export default userModel;
